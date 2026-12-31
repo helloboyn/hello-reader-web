@@ -56,3 +56,9 @@ label { display: block; font-weight: 600; font-size: 17px; margin: 16px 0 6px; }
 
 #run pre { margin: 28px auto 0; max-width: 640px; padding: 20px 24px; border-radius: 14px; background: #0f2a30; color: #e8f3f5; text-align: left; overflow-x: auto; font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
 #run .go { justify-content: center; margin-top: 28px; }
+.trybox { margin: 36px auto 0; max-width: 760px; text-align: left; display: grid; gap: 16px; justify-items: start; }
+.trybox textarea, .tryshow { width: 100%; box-sizing: border-box; min-height: 190px; padding: 20px 22px; border: 1.5px solid #cdd3d8; border-radius: 16px; font: inherit; font-size: 20px; line-height: 1.6; background: #fff; color: inherit; resize: vertical; }
+.trybox textarea:focus { outline: 2px solid var(--peacock); border-color: transparent; }
+.tryshow { max-height: 360px; overflow-y: auto; white-space: pre-wrap; }
+.tryshow .w { border-radius: 5px; transition: background-color .12s; } .tryshow .w.lit { background: #ffe2a3; }
+.trybox small { color: #565d64; }
