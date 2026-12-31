@@ -1,9 +1,9 @@
 import * as pdfjs from '../pdfjs/pdf.min.mjs';
-import { speak as speakHere } from './speak.js?v=a7211409';
-import { toSentences, textSentences } from './text.js?v=a7211409';
-import * as papers from './history.js?v=a7211409';
-import { store, duration, day, el } from './history.js?v=a7211409';
-import * as library from './library.js?v=a7211409';
+import { speak as speakHere } from './speak.js?v=6e8daaf4';
+import { toSentences, textSentences } from './text.js?v=6e8daaf4';
+import * as papers from './history.js?v=6e8daaf4';
+import { store, duration, day, el } from './history.js?v=6e8daaf4';
+import * as library from './library.js?v=6e8daaf4';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('../pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 
 const $ = id => document.getElementById(id);
@@ -574,7 +574,7 @@ function speakBrowser(mine, i) {
     if (w !== word) { word = w; markWord(); }
   };
   u.onend = () => { if (mine !== turn || !playing) return; const next = step(i + 1, 1); if (next >= sentences.length) finish(); else { at = next; speak(); } };
-  u.onerror = e => { if (mine === turn && !/interrupted|canceled/.test(e.error)) { stop(); message('The browser voice stopped. Press play to try again.'); } };
+  u.onerror = e => { if (mine === turn && !/interrupted|canceled/.test(e.error)) { stop(); message('The browser voice stopped. Press play to try again, or choose Heart in the voice menu.'); } };
   word = -1; synth.resume(); synth.speak(u); // resume: Chrome can be left paused after a reload
 }
 async function speak() {

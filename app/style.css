@@ -205,3 +205,36 @@ body[data-view=write] #textPane { padding-top: 8px; } #sheet { border-radius: 20
 /* The player sits at the top, under the title bar, and text to speech uses the whole width. */
 #work > footer { order: -1; border-top: 0; border-bottom: 1px solid var(--line); }
 #sheet { max-width: none; }
+
+/* ---------- website: phones and small screens ---------- */
+/* Up to 1200 px wide (tablets, portrait monitors), the player is centred, so its buttons never collide. */
+@media (max-width: 1200px) {
+  /* The player, centred: the timeline, then previous / play / next, then the voice controls. */
+  #work > footer { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2px; padding: 6px 10px 8px; }
+  #work > footer > * { grid-column: 1; }
+  #work > footer #seek { width: 100%; justify-self: stretch; }
+  #work > footer > .side:not(.end) { flex-direction: row; justify-content: center; gap: 14px; font-size: 12px; }
+  #work > footer .transport { justify-content: center; gap: 18px; }
+  #work > footer .side.end { justify-content: center; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+}
+@media (max-width: 700px) {
+  #play { width: 48px; height: 48px; }
+  #addNote { font-size: 0; gap: 0; } #addNote svg { width: 21px; height: 21px; }
+  #voice { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side button, .side select { padding-inline: 10px; min-height: 38px; }
+  #status:empty { display: none; } #status { flex: 1 1 100%; order: -1; text-align: center; font-size: 12px; }
+  /* The title keeps room to be read. */
+  header { gap: 2px; } #title { flex: 1 1 120px; min-width: 80px; } #fresh { padding-inline: 11px; } #zoomFit { display: none; }
+  /* The tab bar: labels fit, on two lines if they must. */
+  nav button, nav #paste, nav #add, nav #me { font-size: 11px; line-height: 1.15; text-align: center; }
+  nav button span, nav #paste span, nav #add span { white-space: normal; overflow-wrap: anywhere; }
+  .listhead { flex-wrap: wrap; gap: 8px; } #search { flex: 1 1 160px; min-width: 0; }
+  .chips { flex-wrap: wrap; }
+}
+@media (max-width: 380px) { #work > footer .transport .icon { padding-inline: 4px; } #voice { max-width: 36vw; } }
+/* Phones and tablets: the player sits at the bottom, within reach of the thumb, above the tab bar.
+   Desktops and monitors (a mouse) keep it at the top. */
+@media (max-width: 700px), (pointer: coarse) and (max-width: 1366px) {
+  #work > footer { order: 9; border-top: 1px solid var(--line); border-bottom: 0; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 700px) { #work > footer { padding-bottom: 8px; } }
