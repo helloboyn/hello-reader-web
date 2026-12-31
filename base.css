@@ -1,0 +1,7 @@
+/* Fonts and colors shared by the public pages and the app. */
+@font-face { font-family: Anek; src: url(fonts/anek-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0020-017F, U+2010-2026, U+20B9, U+2192, U+2212; }
+@font-face { font-family: Anek; src: url(fonts/anek-deva.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: Anek; src: url(fonts/anek-bangla.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0964-0965, U+0980-09FE; }
+@font-face { font-family: Anek; src: url(fonts/noto-meetei-mayek.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+AAE0-AAF6, U+ABC0-ABFF; }
+:root { --peacock: #00677a; --peacock-deep: #00505f; --marigold: #ffb629; --rani: #cf2464; --ink0: #17191c; --mist: #f3f5f6;
+  --display: Anek, system-ui, sans-serif; --text: Anek, system-ui, sans-serif; }

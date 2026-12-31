@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello Reader</title>
+<meta name="description" content="Hello Reader turns papers and text into natural speech in Manipuri, Hindi, English and four more languages.">
+<meta property="og:title" content="Hello Reader: papers and text, read aloud"><meta property="og:description" content="Hello Reader turns papers and text into natural speech in Manipuri, Hindi, English and four more languages."><meta property="og:image" content="shots/reader.jpg">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="land">
+<div class="top"><div class="bar">
+  <a class="brand" href="./"><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8.5" fill="#00677a"/><g fill="none" stroke-linecap="round" stroke-width="2.8"><path d="M7 9h18" stroke="#ffb629"/><path d="M9.5 10v7M14 10v14M18.5 10v9M23 10v4" stroke="#fff"/></g></svg>Hello Reader</a>
+  <nav id="mainNav" aria-label="Main"><a href="#text">Text to speech</a><a href="#papers">Papers</a><a href="#private">Privacy</a><a href="#questions">Questions</a><a href="#run">Coming soon</a></nav>
+  <a class="btn small" href="#run">Start</a><button id="menu" aria-expanded="false" aria-controls="mainNav">Menu</button>
+</div></div>
+<main>
+  <section class="hello">
+    <h1>Reading, out loud.</h1>
+    <p>Hello Reader turns papers and text into natural speech in Manipuri, Hindi, English and four more languages. Every word lights up as you hear it.</p>
+    <div class="go"><a class="btn" href="#run">Start listening</a><a href="#text">See how it works</a></div>
+    <small>Free. Your papers stay private.</small>
+  </section>
+  <section class="stagebox" aria-label="Hear a sample">
+    <div class="hang" id="hang" aria-hidden="true"></div>
+    <div class="lines" id="passage">
+      <p class="line" id="line-en" lang="en"><span class="w" data-i="0">A</span> <span class="w" data-i="1">good</span> <span class="w" data-i="2">sentence</span> <span class="w" data-i="3">is</span> <span class="w" data-i="4">meant</span> <span class="w" data-i="5">to</span> <span class="w" data-i="6">be</span> <span class="w" data-i="7">heard.</span> <span class="w" data-i="8">Sit</span> <span class="w" data-i="9">back,</span> <span class="w" data-i="10">and</span> <span class="w" data-i="11">let</span> <span class="w" data-i="12">this</span> <span class="w" data-i="13">one</span> <span class="w" data-i="14">find</span> <span class="w" data-i="15">you.</span></p>
+      <p class="line" id="line-hi" lang="hi" hidden><span class="w" data-i="0">अच्छा</span> <span class="w" data-i="1">वाक्य</span> <span class="w" data-i="2">सुनने</span> <span class="w" data-i="3">के</span> <span class="w" data-i="4">लिए</span> <span class="w" data-i="5">होता</span> <span class="w" data-i="6">है।</span> <span class="w" data-i="7">आराम</span> <span class="w" data-i="8">से</span> <span class="w" data-i="9">बैठिए,</span> <span class="w" data-i="10">और</span> <span class="w" data-i="11">इसे</span> <span class="w" data-i="12">अपने</span> <span class="w" data-i="13">पास</span> <span class="w" data-i="14">आने</span> <span class="w" data-i="15">दीजिए।</span></p>
+      <p class="line" id="line-mni" lang="mni" hidden><span class="w" data-i="0">ꯈꯨꯔꯨꯝꯖꯔꯤ,</span> <span class="w" data-i="1">ꯉꯁꯤ</span> <span class="w" data-i="2">ꯑꯩꯈꯣꯏꯅ</span> <span class="w" data-i="3">ꯐꯖꯔꯕ</span> <span class="w" data-i="4">ꯋꯥꯔꯤ</span> <span class="w" data-i="5">ꯑꯃ</span> <span class="w" data-i="6">ꯇꯥꯁꯤ꯫</span></p>
+      <p class="line" id="line-es" lang="es" hidden><span class="w" data-i="0">Una</span> <span class="w" data-i="1">buena</span> <span class="w" data-i="2">frase</span> <span class="w" data-i="3">está</span> <span class="w" data-i="4">hecha</span> <span class="w" data-i="5">para</span> <span class="w" data-i="6">oírse.</span> <span class="w" data-i="7">Ponte</span> <span class="w" data-i="8">cómodo</span> <span class="w" data-i="9">y</span> <span class="w" data-i="10">deja</span> <span class="w" data-i="11">que</span> <span class="w" data-i="12">esta</span> <span class="w" data-i="13">te</span> <span class="w" data-i="14">encuentre.</span></p>
+      <p class="line" id="line-fr" lang="fr" hidden><span class="w" data-i="0">Une</span> <span class="w" data-i="1">bonne</span> <span class="w" data-i="2">phrase</span> <span class="w" data-i="3">est</span> <span class="w" data-i="4">faite</span> <span class="w" data-i="5">pour</span> <span class="w" data-i="6">être</span> <span class="w" data-i="7">entendue.</span> <span class="w" data-i="8">Installez-vous,</span> <span class="w" data-i="9">et</span> <span class="w" data-i="10">laissez</span> <span class="w" data-i="11">celle-ci</span> <span class="w" data-i="12">venir</span> <span class="w" data-i="13">à</span> <span class="w" data-i="14">vous.</span></p>
+      <p class="line" id="line-it" lang="it" hidden><span class="w" data-i="0">Una</span> <span class="w" data-i="1">buona</span> <span class="w" data-i="2">frase</span> <span class="w" data-i="3">è</span> <span class="w" data-i="4">fatta</span> <span class="w" data-i="5">per</span> <span class="w" data-i="6">essere</span> <span class="w" data-i="7">ascoltata.</span> <span class="w" data-i="8">Mettiti</span> <span class="w" data-i="9">comodo</span> <span class="w" data-i="10">e</span> <span class="w" data-i="11">lascia</span> <span class="w" data-i="12">che</span> <span class="w" data-i="13">questa</span> <span class="w" data-i="14">ti</span> <span class="w" data-i="15">trovi.</span></p>
+      <p class="line" id="line-pt" lang="pt" hidden><span class="w" data-i="0">Uma</span> <span class="w" data-i="1">boa</span> <span class="w" data-i="2">frase</span> <span class="w" data-i="3">é</span> <span class="w" data-i="4">feita</span> <span class="w" data-i="5">para</span> <span class="w" data-i="6">ser</span> <span class="w" data-i="7">ouvida.</span> <span class="w" data-i="8">Acomode-se</span> <span class="w" data-i="9">e</span> <span class="w" data-i="10">deixe</span> <span class="w" data-i="11">que</span> <span class="w" data-i="12">esta</span> <span class="w" data-i="13">encontre</span> <span class="w" data-i="14">você.</span></p>
+    </div>
+    <div class="deck"><button class="play" id="hear" aria-label="Hear this sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5l11 7-11 7z"/><path class="bars" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button><div class="langs" role="group" aria-label="Language"><button data-voice="en" lang="en" aria-pressed="true">English</button><button data-voice="mni" lang="mni" aria-pressed="false">ꯃꯤꯇꯩꯂꯣꯟ</button><button data-voice="hi" lang="hi" aria-pressed="false">हिन्दी</button><button data-voice="es" lang="es" aria-pressed="false">Español</button><button data-voice="fr" lang="fr" aria-pressed="false">Français</button><button data-voice="it" lang="it" aria-pressed="false">Italiano</button><button data-voice="pt" lang="pt" aria-pressed="false">Português</button></div></div>
+  </section>
+
+  <section class="part" id="text"><div class="wrap">
+    <h2>Paste it. Hear it. Change it.</h2>
+    <p class="sub">Text to speech is a page you can write on. Fix a word, add a line, and carry on listening from the same place. It saves as you type.</p>
+    <img src="shots/text.jpg" width="1440" height="900" alt="The text to speech page, with the word being spoken highlighted inside the text" loading="lazy">
+  </div></section>
+
+  <section class="part mist" id="papers"><div class="wrap two">
+    <div><h2>It knows what not to say.</h2>
+      <p class="sub">Open a PDF and it looks just as it was printed. Citation numbers, page numbers, running headers and most figure labels are passed over. So is the reference list, unless you ask for it.</p></div>
+    <div class="leaf" id="leaf">
+      <p class="run"><span class="skip">Sample page: sensing small rivers</span></p>
+      <p><span class="w" data-i="0">River</span> <span class="w" data-i="1">gauges</span> <span class="w" data-i="2">in</span> <span class="w" data-i="3">small</span> <span class="w" data-i="4">valleys</span> <span class="w" data-i="5">often</span> <span class="w" data-i="6">miss</span> <span class="w" data-i="7">the</span> <span class="w" data-i="8">first</span> <span class="w" data-i="9">hour</span> <span class="w" data-i="10">of</span> <span class="w" data-i="11">a</span> <span class="w" data-i="12">flood</span> <span class="skip">[4, 17]</span>. <span class="w" data-i="13">We</span> <span class="w" data-i="14">paired</span> <span class="w" data-i="15">twelve</span> <span class="w" data-i="16">low-cost</span> <span class="w" data-i="17">sensors</span> <span class="w" data-i="18">with</span> <span class="w" data-i="19">rainfall</span> <span class="w" data-i="20">radar</span> <span class="w" data-i="21">and</span> <span class="w" data-i="22">compared</span> <span class="w" data-i="23">arrival</span> <span class="w" data-i="24">times</span> <span class="w" data-i="25">(Fig.</span> <span class="w" data-i="26">2).</span> <span class="w" data-i="27">The</span> <span class="w" data-i="28">cheap</span> <span class="w" data-i="29">sensors</span> <span class="w" data-i="30">were</span> <span class="w" data-i="31">early</span> <span class="w" data-i="32">more</span> <span class="w" data-i="33">often</span> <span class="w" data-i="34">than</span> <span class="w" data-i="35">they</span> <span class="w" data-i="36">were</span> <span class="w" data-i="37">wrong.</span></p>
+      <svg viewBox="0 0 400 104" role="img" aria-label="A small line chart, whose labels are not read aloud"><path d="M36 6v78h352" fill="none" stroke="#b9c0c6"/><path d="M36 76c50 0 66-4 92-34s40-30 66-14 60 36 194 42" fill="none" stroke="#00677a" stroke-width="2.5"/><path d="M36 78c80 0 104-2 132-30s44-26 70-10 60 30 150 34" fill="none" stroke="#cf2464" stroke-width="2.5"/><text x="112" y="16">sensor</text><text x="246" y="28">gauge</text><text x="180" y="101">hours since rain</text></svg>
+      <p class="num"><span class="skip">9</span></p>
+      <div class="listen"><button class="play" id="hearPage" aria-label="Hear this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5l11 7-11 7z"/><path class="bars" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button><span>Hear this page without the crossed-out parts.</span></div>
+    </div>
+    <img class="wide" src="shots/reader.jpg" width="1440" height="900" alt="A paper open in Hello Reader, with its sections listed beside the page" loading="lazy">
+  </div></section>
+
+  <section class="part" id="private"><div class="wrap narrow">
+    <h2>Unpublished stays unpublished.</h2>
+    <p class="sub">The voices run on our own server. Your papers and text are never sent to another company to be spoken, and other people using Hello Reader cannot open your library.</p>
+  </div></section>
+
+  <section class="part mist" id="questions"><div class="wrap ask">
+    <h2>Questions</h2>
+    <div>
+      <details open><summary>What can it read?</summary><p>Anything you paste or type, plain text files, and PDFs that contain real text. Scanned pages are pictures of text, so they need OCR first.</p></details>
+      <details><summary>Which languages?</summary><p>Manipuri, Hindi, English, Spanish, French, Italian and Portuguese. Manipuri can be written in Meitei Mayek, Bengali or Roman letters. Manipuri and Hindi are given their own voices automatically, even inside an English text.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. Without one, your library stays with this browser and is deleted 30 days after your last visit. A free account keeps it, and lets you open it on any device. What you added as a guest moves into your account.</p></details>
+      <details><summary>Is there a length limit?</summary><p>There is no limit on the length of a text. An account has room for 1 GB, and a guest has 200 MB.</p></details>
+      <details><summary>How does it handle equations and tables?</summary><p>It reads them as best it can, and that can sound awkward. The page is always in view, so you can look at the equation and skip ahead one sentence.</p></details>
+    </div>
+  </div></section>
+
+  
+  <section class="part" id="run"><div class="wrap narrow">
+    <h2>Coming to your browser soon.</h2>
+    <p class="sub">Hello Reader makes every voice on its own server, so your papers never leave it. The public reader is being set up. Until then, press play above to hear what it sounds like.</p>
+  </div></section>
+
+  <section class="part last"><h2>What have you been meaning to read?</h2><a class="btn" href="#run">Coming soon</a></section>
+</main>
+<footer><a class="brand" href="./"><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8.5" fill="#00677a"/><g fill="none" stroke-linecap="round" stroke-width="2.8"><path d="M7 9h18" stroke="#ffb629"/><path d="M9.5 10v7M14 10v14M18.5 10v9M23 10v4" stroke="#fff"/></g></svg>Hello Reader</a><p>Reading aloud, from India to everywhere.</p><p class="links"><a href="privacy.html">Privacy</a></p><div class="legal"><p>Designed and created by <b>Kshetrimayum Boynao Singh</b></p><p>© 2026 Kshetrimayum Boynao Singh. All rights reserved.</p></div></footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
