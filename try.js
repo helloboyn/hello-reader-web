@@ -159,7 +159,7 @@ async function open(file, old) {
   paint();
   const saved = await keep().then(list).then(() => true, () => false);
   if (mine !== opening || playing) return;
-  note(latin.length < letters.length * .7 ? 'Only English can be read here for now. Other languages: updating soon.'
+  note(latin.length < letters.length * .7 ? 'Only English can be read here for now. All Indian languages: updating soon.'
     : saved ? '' : 'This paper is open, but this browser would not save it for next time.');
 }
 function drawPages() {
