@@ -1,9 +1,9 @@
 import * as pdfjs from '../pdfjs/pdf.min.mjs';
-import { speak as speakHere } from './speak.js?v=5842089f';
-import { toSentences, textSentences } from './text.js?v=5842089f';
-import * as papers from './history.js?v=5842089f';
-import { store, duration, day, el } from './history.js?v=5842089f';
-import * as library from './library.js?v=5842089f';
+import { speak as speakHere } from './speak.js?v=d035ace3';
+import { toSentences, textSentences } from './text.js?v=d035ace3';
+import * as papers from './history.js?v=d035ace3';
+import { store, duration, day, el } from './history.js?v=d035ace3';
+import * as library from './library.js?v=d035ace3';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('../pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 
 const $ = id => document.getElementById(id);
@@ -238,6 +238,7 @@ async function makeThumb(view, target) {
 // ---------- library ----------
 // Three screens share one player: write (text to speech), reader (PDF) and shelf (the Papers and Texts lists).
 function show(name) {
+  if (name === 'shelf' && playing) pause(); // leaving the paper or text stops the reading
   if (name !== 'shelf') name = isText() ? 'write' : 'reader';
   $('shelf').hidden = name !== 'shelf'; $('reader').hidden = name === 'shelf';
   scroller.hidden = name === 'write'; pane.hidden = $('fresh').hidden = $('saved').hidden = name !== 'write';
@@ -694,7 +695,7 @@ const VOICES = [
   ['ef_dora', 'Dora', 'Woman', 'Español'], ['em_alex', 'Alex', 'Man', 'Español'], ['ff_siwis', 'Siwis', 'Woman', 'Français'],
   ['if_sara', 'Sara', 'Woman', 'Italiano'], ['im_nicola', 'Nicola', 'Man', 'Italiano'],
   ['pf_dora', 'Dora', 'Woman', 'Português'], ['pm_alex', 'Alex', 'Man', 'Português'],
-].filter(v => v[0] === 'af_heart').concat([['browser', 'Browser voice', 'Instant, no download', 'English']]); // Heart, or the browser's own voice; other languages: updating soon
+].filter(v => v[0] === 'af_heart').reduce((list, v) => [...list, v], [['browser', 'Browser voice', 'Instant, no download', 'English']]); // the browser's own voice first (the default), then Heart; other languages: updating soon
 const SAMPLES = { a: 'Hello. This is how your text will sound.', b: 'Hello. This is how your text will sound.', h: 'नमस्ते। आपका लेख ऐसा सुनाई देगा।', m: 'ꯈꯨꯔꯨꯝꯖꯔꯤ, ꯉꯁꯤ ꯑꯩꯈꯣꯏꯅ ꯐꯖꯔꯕ ꯋꯥꯔꯤ ꯑꯃ ꯇꯥꯁꯤ꯫',
   e: 'Hola. Así sonará su texto.', f: 'Bonjour. Voici comment sonnera votre texte.', i: 'Ciao. Ecco come suonerà il testo.', p: 'Olá. É assim que o seu texto vai soar.' };
 const sample = new Audio();
@@ -719,7 +720,7 @@ async function playSample(id, button) {
 function setVoice(id) {
   if (!VOICES.some(v => v[0] === id)) id = VOICES[0][0];
   const changed = id !== voice;
-  voice = id; store.set('voice3', id); for (const [k, first] of [['hindi', 'h'], ['manipuri', 'm'], ['english', 'ab']]) if (first.includes(id[0])) store.set(k, id);
+  voice = id; store.set('voice-web', id); for (const [k, first] of [['hindi', 'h'], ['manipuri', 'm'], ['english', 'ab']]) if (first.includes(id[0])) store.set(k, id);
   $('voice').textContent = VOICES.find(v => v[0] === id)[1];
   document.querySelectorAll('#voiceList li').forEach(li => li.firstChild.setAttribute('aria-pressed', li.dataset.id === id));
   if (changed) { leaned = null; turn++; drop(); loaded = -1; if (playing) speak(); }
@@ -737,7 +738,7 @@ $('voiceList').append(...VOICES.flatMap(([id, name, about, language], n) => {
 $('voice').onclick = () => $('voices').showModal();
 $('voices').onclose = () => { sampling++; sample.pause(); document.querySelectorAll('.sample').forEach(b => b.textContent = 'Sample'); };
 $('voices').onclick = e => { if (e.target === $('voices')) $('voices').close(); };
-setVoice(store.get('voice3'));
+setVoice(store.get('voice-web'));
 
 $('autoscroll').onchange = e => { if (e.target.checked) attach(); else $('follow').hidden = true; };
 $('follow').onclick = attach;

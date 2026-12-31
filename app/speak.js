@@ -24,7 +24,7 @@ function show(percent) { // the first time, the voice is downloaded: say how far
   if (s) s.textContent = percent < 100 ? `Downloading the voice, first time only: ${percent}%` : 'Starting the voice…';
 }
 function make(text) {
-  worker ??= Object.assign(new Worker(new URL('./voice-worker.js?v=5842089f', import.meta.url), { type: 'module' }), {
+  worker ??= Object.assign(new Worker(new URL('./voice-worker.js?v=d035ace3', import.meta.url), { type: 'module' }), {
     onmessage: ({ data }) => {
       if ('progress' in data) return show(data.progress);
       const w = waiting.get(data.id); waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
