@@ -571,7 +571,7 @@ async function speak() {
   } catch (e) {
     if (mine !== turn || e.name === 'AbortError') return;
     if (e.name === 'NotAllowedError') { pause(); return message('Press the play button to start.'); } // the browser wants a click first
-    stop(); message(e.message === '503' ? 'Only English can be read here for now. All Indian languages: updating soon.' : 'The voice stopped. Check your connection, then press play.');
+    stop(); message(e.message === '503' ? 'Only English can be read here for now. All Indian languages: updating soon.' : 'The voice stopped. Press play to try again. If it keeps stopping, reload the page.');
   } finally {
     clearTimeout(slow);
     if (mine === turn) $('status').textContent = '';
@@ -667,7 +667,7 @@ const VOICES = [
   ['ef_dora', 'Dora', 'Woman', 'Español'], ['em_alex', 'Alex', 'Man', 'Español'], ['ff_siwis', 'Siwis', 'Woman', 'Français'],
   ['if_sara', 'Sara', 'Woman', 'Italiano'], ['im_nicola', 'Nicola', 'Man', 'Italiano'],
   ['pf_dora', 'Dora', 'Woman', 'Português'], ['pm_alex', 'Alex', 'Man', 'Português'],
-].filter(v => v[3] === 'English'); // other languages: updating soon
+].filter(v => v[0] === 'af_heart'); // the website has one voice, Heart; other languages: updating soon
 const SAMPLES = { a: 'Hello. This is how your text will sound.', b: 'Hello. This is how your text will sound.', h: 'नमस्ते। आपका लेख ऐसा सुनाई देगा।', m: 'ꯈꯨꯔꯨꯝꯖꯔꯤ, ꯉꯁꯤ ꯑꯩꯈꯣꯏꯅ ꯐꯖꯔꯕ ꯋꯥꯔꯤ ꯑꯃ ꯇꯥꯁꯤ꯫',
   e: 'Hola. Así sonará su texto.', f: 'Bonjour. Voici comment sonnera votre texte.', i: 'Ciao. Ecco come suonerà il testo.', p: 'Olá. É assim que o seu texto vai soar.' };
 const sample = new Audio();

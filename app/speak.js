@@ -12,10 +12,10 @@ const PAUSE = 0.28; // seconds of silence after each sentence, as on the server
 export async function speak(_, { body }) {
   const { words, voice } = JSON.parse(body);
   if (!/^[ab][fm]_/.test(voice)) return new Response('', { status: 503 });
-  const job = queue.then(async () => (await load()).generate(words.join(' '), { voice }));
+  const job = queue.then(async () => (await load()).generate(words.join(' '), { voice: 'af_heart' })); // the only voice on the website
   queue = job.catch(() => {});
   let out;
-  try { out = await job; } catch { return new Response('', { status: 500 }); }
+  try { out = await job; } catch (e) { console.error('Hello Reader voice:', e); globalThis.voiceError = String(e?.stack || e); return new Response('', { status: 500 }); }
   const a = out.audio, rate = out.sampling_rate, loud = 0.02;
   let first = 0, last = a.length - 1;
   while (first < last && Math.abs(a[first]) < loud) first++;
