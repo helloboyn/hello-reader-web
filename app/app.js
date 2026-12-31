@@ -1,9 +1,9 @@
 import * as pdfjs from '../pdfjs/pdf.min.mjs';
-import { speak as speakHere } from './speak.js?v=edc1daf9';
-import { toSentences, textSentences } from './text.js?v=edc1daf9';
-import * as papers from './history.js?v=edc1daf9';
-import { store, duration, day, el } from './history.js?v=edc1daf9';
-import * as library from './library.js?v=edc1daf9';
+import { speak as speakHere } from './speak.js?v=e173ed92';
+import { toSentences, textSentences } from './text.js?v=e173ed92';
+import * as papers from './history.js?v=e173ed92';
+import { store, duration, day, el } from './history.js?v=e173ed92';
+import * as library from './library.js?v=e173ed92';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('../pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 
 const $ = id => document.getElementById(id);
@@ -550,7 +550,7 @@ async function speak() {
   const i = step(at, 1);
   if (i >= sentences.length) return finish();
   select(i);
-  const slow = setTimeout(() => { if (mine === turn) $('status').textContent = 'Preparing voice… The first time, it downloads the natural voice (about 90 MB).'; }, 400);
+  const slow = setTimeout(() => { if (mine === turn) $('status').textContent = 'Preparing voice…'; }, 400);
   try {
     if (voiceFor(sentences[i].say)[0] === 'm') { // these take longer, and are quicker to make together
       for (let k = i, n = 0; n < 4 && k < sentences.length; n++, k = step(k + 1, 1)) clip(k).catch(() => {});
