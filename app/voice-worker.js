@@ -2,7 +2,9 @@
 // Message in: {id, text}. Message out: {id, audio (Float32Array), rate} or {id, error}.
 let model;
 const load = () => model ??= import('../kokoro/kokoro.web.js')
-  .then(({ KokoroTTS }) => KokoroTTS.from_pretrained('voice', { dtype: 'q8', device: 'wasm' }))
+  .then(({ KokoroTTS }) => KokoroTTS.from_pretrained('voice', { dtype: 'q8', device: 'wasm',
+    // how far the first-time download has got, so the page can show it
+    progress_callback: p => { if (p.status === 'progress' && /onnx/.test(p.file)) postMessage({ progress: Math.floor(p.progress) }); else if (p.status === 'ready') postMessage({ progress: 100 }); } }))
   .catch(e => { model = undefined; throw e; });
 onmessage = async ({ data: { id, text } }) => {
   try {

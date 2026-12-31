@@ -5,9 +5,15 @@
 // The voice itself runs in voice-worker.js, so the page stays responsive.
 let worker, asked = 0;
 const waiting = new Map();
+function show(percent) { // the first time, the voice is downloaded: say how far it has got
+  const s = document.getElementById('status');
+  if (s) s.textContent = percent < 100 ? `Downloading the voice, first time only: ${percent}%` : 'Starting the voice…';
+}
 function make(text) {
   worker ??= Object.assign(new Worker(new URL('./voice-worker.js', import.meta.url), { type: 'module' }), {
-    onmessage: ({ data }) => { const w = waiting.get(data.id); waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
+    onmessage: ({ data }) => {
+      if ('progress' in data) return show(data.progress);
+      const w = waiting.get(data.id); waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
     onerror: e => { for (const w of waiting.values()) w.no(new Error(e.message || 'voice worker failed')); waiting.clear(); worker = undefined; },
   });
   const id = ++asked;
