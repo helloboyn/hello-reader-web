@@ -1,9 +1,9 @@
 import * as pdfjs from '../pdfjs/pdf.min.mjs';
-import { speak as speakHere } from './speak.js';
-import { toSentences, textSentences } from './text.js';
-import * as papers from './history.js';
-import { store, duration, day, el } from './history.js';
-import * as library from './library.js';
+import { speak as speakHere } from './speak.js?v=edc1daf9';
+import { toSentences, textSentences } from './text.js?v=edc1daf9';
+import * as papers from './history.js?v=edc1daf9';
+import { store, duration, day, el } from './history.js?v=edc1daf9';
+import * as library from './library.js?v=edc1daf9';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('../pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 
 const $ = id => document.getElementById(id);

@@ -5,12 +5,26 @@
 // The voice itself runs in voice-worker.js, so the page stays responsive.
 let worker, asked = 0;
 const waiting = new Map();
+// Speed check: how long this computer takes to make a sentence, against how long it lasts.
+// Slower than speech means pauses between sentences, so the page says so, with the likely reason.
+let checks = 0, told = false;
+function check(seconds, lasts) {
+  if (++checks < 2 || told || lasts < 1) return; // the first sentence includes loading the voice
+  const ratio = seconds / lasts;
+  globalThis.voiceSpeed = { ratio: +ratio.toFixed(2), cores: navigator.hardwareConcurrency, isolated: self.crossOriginIsolated };
+  if (ratio < 0.9) return;
+  told = true;
+  const m = document.getElementById('message');
+  if (m) { m.hidden = false; m.textContent = `This computer makes the voice ${ratio.toFixed(1)}× slower than it is spoken, so there will be pauses` +
+    (self.crossOriginIsolated ? '. Closing other tabs and programs may help.' : '. Reload the page once: the voice may not be using all processor cores yet.') +
+    ` (cores: ${navigator.hardwareConcurrency}, full speed: ${self.crossOriginIsolated ? 'on' : 'off'})`; }
+}
 function show(percent) { // the first time, the voice is downloaded: say how far it has got
   const s = document.getElementById('status');
   if (s) s.textContent = percent < 100 ? `Downloading the voice, first time only: ${percent}%` : 'Starting the voice…';
 }
 function make(text) {
-  worker ??= Object.assign(new Worker(new URL('./voice-worker.js', import.meta.url), { type: 'module' }), {
+  worker ??= Object.assign(new Worker(new URL('./voice-worker.js?v=edc1daf9', import.meta.url), { type: 'module' }), {
     onmessage: ({ data }) => {
       if ('progress' in data) return show(data.progress);
       const w = waiting.get(data.id); waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
@@ -32,7 +46,9 @@ export async function speak(_, { body, turn = latest }) {
   latest = Math.max(latest, turn);
   const job = queue.then(async () => {
     if (turn < latest) throw stale;
-    return make(words.join(' '));
+    const began = performance.now(), made = await make(words.join(' '));
+    check((performance.now() - began) / 1000, made.audio.length / made.rate);
+    return made;
   });
   queue = job.catch(() => {});
   let out;
