@@ -1,9 +1,9 @@
 import * as pdfjs from '../pdfjs/pdf.min.mjs';
-import { speak as speakHere } from './speak.js?v=e173ed92';
-import { toSentences, textSentences } from './text.js?v=e173ed92';
-import * as papers from './history.js?v=e173ed92';
-import { store, duration, day, el } from './history.js?v=e173ed92';
-import * as library from './library.js?v=e173ed92';
+import { speak as speakHere } from './speak.js?v=5842089f';
+import { toSentences, textSentences } from './text.js?v=5842089f';
+import * as papers from './history.js?v=5842089f';
+import { store, duration, day, el } from './history.js?v=5842089f';
+import * as library from './library.js?v=5842089f';
 pdfjs.GlobalWorkerOptions.workerSrc = new URL('../pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 
 const $ = id => document.getElementById(id);
@@ -544,12 +544,39 @@ function drop(keep = () => false) {
   for (const [i, p] of clips) if (!keep(i)) { clips.delete(i); p.then(c => URL.revokeObjectURL(c.url), () => {}); }
 }
 
+
+// ---------- the browser's own voice (website only) ----------
+// The most natural English voice this browser has: neural and premium voices first.
+function browserVoice() {
+  const all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const rank = v => (/natural|neural/i.test(v.name) ? 0 : /premium/i.test(v.name) ? 1 : /enhanced|siri/i.test(v.name) ? 2 : /google us english/i.test(v.name) ? 3 : /google/i.test(v.name) ? 4 : /samantha|ava|zoe|allison|aria|jenny|guy/i.test(v.name) ? 5 : 9) + (/en[-_]US/i.test(v.lang) ? 0 : 0.5);
+  return all.sort((a, b) => rank(a) - rank(b))[0] || null;
+}
+speechSynthesis?.getVoices(); speechSynthesis?.addEventListener?.('voiceschanged', () => {});
+let spoken; // kept, so that Chrome does not drop the sentence halfway
+function speakBrowser(mine, i) {
+  const s = sentences[i], starts = []; let text = '';
+  for (const w of s.words) { starts.push(text.length); text += w.say + ' '; }
+  const u = spoken = new SpeechSynthesisUtterance(text), v = browserVoice();
+  u.voice = v; u.lang = v?.lang || 'en-US'; u.rate = Number($('rate').value);
+  u.onstart = () => { if (mine === turn) $('status').textContent = ''; };
+  u.onboundary = e => {
+    if (mine !== turn || (e.name && e.name !== 'word') || !$('showWord').checked) return;
+    let w = starts.length - 1; while (w > 0 && starts[w] > e.charIndex) w--;
+    if (w !== word) { word = w; markWord(); }
+  };
+  u.onend = () => { if (mine !== turn || !playing) return; const next = step(i + 1, 1); if (next >= sentences.length) finish(); else { at = next; speak(); } };
+  u.onerror = e => { if (mine === turn && !/interrupted|canceled/.test(e.error)) { stop(); message('The browser voice stopped. Press play to try again.'); } };
+  word = -1; speechSynthesis.speak(u);
+}
 async function speak() {
+  speechSynthesis?.cancel();
   const mine = ++turn; // anything belonging to an older turn is ignored
   audio.pause(); loaded = -1;
   const i = step(at, 1);
   if (i >= sentences.length) return finish();
   select(i);
+  if (voice === 'browser') { loaded = i; return speakBrowser(mine, i); }
   const slow = setTimeout(() => { if (mine === turn) $('status').textContent = 'Preparing voice…'; }, 400);
   try {
     if (voiceFor(sentences[i].say)[0] === 'm') { // these take longer, and are quicker to make together
@@ -621,7 +648,7 @@ function showPlay() {
   $('play').classList.toggle('on', on);
   $('play').setAttribute('aria-label', on ? 'Pause' : 'Read aloud'); $('play').title = (on ? 'Pause' : 'Read aloud') + ' (Space)';
 }
-function pause() { playing = false; audio.pause(); showPlay(); $('follow').hidden = true; following = true; }
+function pause() { playing = false; audio.pause(); speechSynthesis?.cancel(); loaded = -1; showPlay(); $('follow').hidden = true; following = true; }
 function stop() { pause(); turn++; loaded = -1; $('status').textContent = ''; }
 function finish() { stop(); papers.place(paper.id, { done: true }); message('Finished reading.'); }
 function go(i) {
@@ -667,12 +694,13 @@ const VOICES = [
   ['ef_dora', 'Dora', 'Woman', 'Español'], ['em_alex', 'Alex', 'Man', 'Español'], ['ff_siwis', 'Siwis', 'Woman', 'Français'],
   ['if_sara', 'Sara', 'Woman', 'Italiano'], ['im_nicola', 'Nicola', 'Man', 'Italiano'],
   ['pf_dora', 'Dora', 'Woman', 'Português'], ['pm_alex', 'Alex', 'Man', 'Português'],
-].filter(v => v[0] === 'af_heart'); // the website has one voice, Heart; other languages: updating soon
+].filter(v => v[0] === 'af_heart').concat([['browser', 'Browser voice', 'Instant, no download', 'English']]); // Heart, or the browser's own voice; other languages: updating soon
 const SAMPLES = { a: 'Hello. This is how your text will sound.', b: 'Hello. This is how your text will sound.', h: 'नमस्ते। आपका लेख ऐसा सुनाई देगा।', m: 'ꯈꯨꯔꯨꯝꯖꯔꯤ, ꯉꯁꯤ ꯑꯩꯈꯣꯏꯅ ꯐꯖꯔꯕ ꯋꯥꯔꯤ ꯑꯃ ꯇꯥꯁꯤ꯫',
   e: 'Hola. Así sonará su texto.', f: 'Bonjour. Voici comment sonnera votre texte.', i: 'Ciao. Ecco come suonerà il testo.', p: 'Olá. É assim que o seu texto vai soar.' };
 const sample = new Audio();
 let sampling = 0;
 async function playSample(id, button) {
+  if (id === 'browser') { sample.pause(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(SAMPLES.a); u.voice = browserVoice(); speechSynthesis.speak(u); button.textContent = 'Playing'; u.onend = () => { button.textContent = 'Sample'; }; return; }
   const mine = ++sampling;
   sample.pause(); if (playing) pause();
   document.querySelectorAll('.sample').forEach(b => b.textContent = 'Sample');

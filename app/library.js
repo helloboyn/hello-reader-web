@@ -1,5 +1,5 @@
 // The home page. Papers and texts are two separate lists, each with its own progress and notes.
-import { list, update, remove, store, progress, duration, day, el } from './history.js?v=e173ed92';
+import { list, update, remove, store, progress, duration, day, el } from './history.js?v=5842089f';
 const $ = id => document.getElementById(id);
 let on, openPaper, section = 'papers', filter = 'all', everything = [];
 

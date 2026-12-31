@@ -16,7 +16,7 @@ function check(seconds, lasts) {
   told = true;
   const m = document.getElementById('message');
   if (m) { m.hidden = false; m.textContent = `This computer makes the voice ${ratio.toFixed(1)}× slower than it is spoken, so there will be pauses` +
-    (self.crossOriginIsolated ? '. Closing other tabs and programs may help.' : '. Reload the page once: the voice may not be using all processor cores yet.') +
+    (self.crossOriginIsolated ? '. For reading without pauses, choose “Browser voice” in the voice menu.' : '. Reload the page once: the voice may not be using all processor cores yet.') +
     ` (cores: ${navigator.hardwareConcurrency}, full speed: ${self.crossOriginIsolated ? 'on' : 'off'})`; }
 }
 function show(percent) { // the first time, the voice is downloaded: say how far it has got
@@ -24,7 +24,7 @@ function show(percent) { // the first time, the voice is downloaded: say how far
   if (s) s.textContent = percent < 100 ? `Downloading the voice, first time only: ${percent}%` : 'Starting the voice…';
 }
 function make(text) {
-  worker ??= Object.assign(new Worker(new URL('./voice-worker.js?v=e173ed92', import.meta.url), { type: 'module' }), {
+  worker ??= Object.assign(new Worker(new URL('./voice-worker.js?v=5842089f', import.meta.url), { type: 'module' }), {
     onmessage: ({ data }) => {
       if ('progress' in data) return show(data.progress);
       const w = waiting.get(data.id); waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
