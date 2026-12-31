@@ -24,11 +24,12 @@ function show(percent) { // the first time, the voice is downloaded: say how far
   if (s) s.textContent = percent < 100 ? `Downloading the voice, first time only: ${percent}%` : 'Starting the voice…';
 }
 function make(text) {
-  worker ??= Object.assign(new Worker(new URL('./voice-worker.js?v=d035ace3', import.meta.url), { type: 'module' }), {
+  worker ??= Object.assign(new Worker(new URL('./voice-worker.js?v=a7211409', import.meta.url), { type: 'module' }), {
     onmessage: ({ data }) => {
       if ('progress' in data) return show(data.progress);
-      const w = waiting.get(data.id); waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
-    onerror: e => { for (const w of waiting.values()) w.no(new Error(e.message || 'voice worker failed')); waiting.clear(); worker = undefined; },
+      const w = waiting.get(data.id); if (!w) return; waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
+    // A broken worker is closed, and the next sentence starts a fresh one.
+    onerror: e => { e.preventDefault?.(); worker?.terminate(); worker = undefined; for (const w of waiting.values()) w.no(new Error(e.message || 'voice worker failed')); waiting.clear(); },
   });
   const id = ++asked;
   return new Promise((yes, no) => { waiting.set(id, { yes, no }); worker.postMessage({ id, text }); });
@@ -74,6 +75,7 @@ function wav(samples, rate) {
   text(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); text(8, 'WAVEfmt '); v.setUint32(16, 16, true);
   v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
   v.setUint16(32, 2, true); v.setUint16(34, 16, true); text(36, 'data'); v.setUint32(40, n * 2, true);
-  samples.forEach((s, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 32767, true));
+  const out = new Int16Array(buf, 44, samples.length); // the silence after it is already zero
+  for (let i = 0; i < samples.length; i++) { const s = samples[i]; out[i] = (s < -1 ? -1 : s > 1 ? 1 : s) * 32767; }
   return new Blob([buf], { type: 'audio/wav' });
 }
