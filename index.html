@@ -38,13 +38,14 @@
 
     <section class="part" id="try"><div class="wrap narrow">
     <h2>Read a paper now, in English.</h2>
-    <p class="sub">Open a PDF or paste some text and press Read aloud. No sign-in needed. Your paper is saved only in this browser, so you can carry on later.</p>
+    <p class="sub">Open a PDF or paste some text and press Read aloud. No sign-in needed. The natural voice runs inside your browser, so your paper never leaves this computer. The first time, it downloads the voice (about 90 MB).</p>
   </div>
   <div class="wrap reader" id="reader">
     <div class="soon" role="group" aria-label="Language"><b>English</b><span lang="mni">ꯃꯤꯇꯩꯂꯣꯟ</span><span lang="hi">हिन्दी</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="pt">Português</span><small>All Indian languages, and more: updating soon</small></div>
     <div class="readbar">
       <button class="btn small" id="tryGo">Read aloud</button>
       <button id="tryBack" aria-label="Previous sentence" title="Previous sentence">&#8592;</button><button id="tryNext" aria-label="Next sentence" title="Next sentence">&#8594;</button>
+      <label>Voice <select id="tryVoice"><option value="af_heart" selected>Heart, natural</option><option value="af_bella">Bella, natural</option><option value="am_michael">Michael, natural</option><option value="bf_emma">Emma, natural, UK</option><option value="bm_george">George, natural, UK</option><option value="browser">This browser’s voice</option></select></label>
       <label>Speed <select id="tryRate"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select></label>
       <span id="tryWhere" role="status"></span>
       <button id="tryOpen">Open a PDF</button><button id="tryType" hidden>Paste text</button>

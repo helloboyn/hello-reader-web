@@ -1,9 +1,76 @@
-// Reads English papers and text with the browser's own voice. PDFs are opened here and never uploaded.
+// Reads English papers and text aloud inside the browser. PDFs are opened here and never uploaded.
+// The natural voice is Kokoro, run in the browser by kokoro-js; the browser's own voice is the fallback.
 import { toSentences, textSentences } from './text.js';
 const $ = id => document.getElementById(id);
 const box = $('tryText'), show = $('tryShow'), sheets = $('tryPages'), go = $('tryGo'), say = window.speechSynthesis;
 let kind = 'text', sentences = [], at = 0, playing = false, run = 0, pdf = null, pages = [], opening = 0, watcher = null, pdfjs = null;
 let spoken; // kept so that Chrome does not throw the sentence away halfway
+
+// ---------- the natural voice ----------
+// The model is downloaded once from Hugging Face and kept by the browser. Text never leaves this computer.
+const player = new Audio(), clips = new Map();
+let model = null, ready = false, broken = false, starts = [], ticking = 0;
+const natural = () => !broken && $('tryVoice').value !== 'browser';
+function load() {
+  model ??= import('./kokoro/kokoro.web.js')
+    .then(({ KokoroTTS }) => KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm' }))
+    .then(tts => { ready = true; return tts; });
+  model.catch(() => { broken = true; });
+  return model;
+}
+function clip(i) { // sentence i as a sound, with an estimate of when each word starts
+  const key = i + ' ' + $('tryVoice').value;
+  if (!clips.has(key)) {
+    const s = sentences[i], text = s.words.map(w => w.say).join(' ');
+    const made = load().then(tts => tts.generate(text, { voice: $('tryVoice').value })).then(out => {
+      const a = out.audio, rate = out.sampling_rate, loud = 0.02;
+      let first = 0, last = a.length - 1;
+      while (first < last && Math.abs(a[first]) < loud) first++;
+      while (last > first && Math.abs(a[last]) < loud) last--;
+      // Words take time in proportion to their letters, plus a little for the gap after each.
+      const sizes = s.words.map(w => w.say.replace(/[^\p{L}\p{N}]/gu, '').length + 2), total = sizes.reduce((x, y) => x + y, 0);
+      let done = 0;
+      const times = sizes.map(n => { const t = (first + (last - first) * done / total) / rate; done += n; return t; });
+      return { url: URL.createObjectURL(out.toBlob()), times };
+    });
+    made.catch(() => clips.delete(key));
+    clips.set(key, made);
+  }
+  return clips.get(key);
+}
+function forget() { for (const c of clips.values()) c.then(x => URL.revokeObjectURL(x.url), () => {}); clips.clear(); }
+async function speakNatural(mine) {
+  const s = sentences[at];
+  paint();
+  let slow = setTimeout(() => { if (mine === run) note(!ready ? 'Downloading the natural voice (about 90 MB, only the first time)…' : 'Preparing the voice…'); }, 300);
+  try {
+    const c = await clip(at);
+    if (mine !== run) return;
+    clearTimeout(slow); note('');
+    player.src = c.url; starts = c.times; player.playbackRate = Number($('tryRate').value);
+    await player.play();
+    for (let k = step(at + 1, 1), n = 0; n < 2 && sentences[k]; n++, k = step(k + 1, 1)) clip(k).catch(() => {}); // the next ones, so there is no gap
+  } catch (e) {
+    clearTimeout(slow);
+    if (mine !== run || e.name === 'AbortError') return;
+    if (e.name === 'NotAllowedError') { stop(); return note('Press Read aloud to start.'); }
+    broken = true; note('The natural voice could not run in this browser, so its own voice is used.');
+    speak();
+  }
+}
+function tick() {
+  if (!playing || player.paused) return;
+  let w = starts.length - 1; while (w > 0 && starts[w] > player.currentTime) w--;
+  paint(w);
+  ticking = requestAnimationFrame(tick);
+}
+player.onplaying = () => { cancelAnimationFrame(ticking); tick(); };
+player.onended = () => {
+  if (!playing) return;
+  const next = step(at + 1, 1);
+  if (next >= sentences.length) { at = step(0, 1); stop(); return; }
+  at = next; speak();
+};
 
 const note = text => { $('tryNote').textContent = text || ''; };
 const skipped = i => sentences[i]?.ref; // the reference list
@@ -54,8 +121,10 @@ function voice() {
 }
 function speak() {
   const mine = ++run, s = sentences[at];
-  say.cancel();
+  say?.cancel(); player.pause();
   if (!s) return stop();
+  if (natural()) return speakNatural(mine);
+  if (!say) { stop(); return note('This browser cannot speak. Try Chrome, Edge or Safari.'); }
   const starts = []; let text = '';
   for (const w of s.words) { starts.push(text.length); text += w.say + ' '; }
   const u = spoken = new SpeechSynthesisUtterance(text), v = voice();
@@ -78,7 +147,7 @@ function speak() {
 }
 function button() { go.textContent = playing ? 'Pause' : 'Read aloud'; $('tryBack').disabled = $('tryNext').disabled = !sentences.length; }
 function stop() {
-  run++; playing = false; say?.cancel(); button();
+  run++; playing = false; say?.cancel(); player.pause(); cancelAnimationFrame(ticking); button();
   if (kind === 'text') { show.hidden = true; box.hidden = false; }
 }
 function play() {
@@ -96,7 +165,7 @@ function move(by) {
 // ---------- pasted text ----------
 let prepared = null;
 function prepareText() {
-  if (prepared !== box.value) { prepared = box.value; sentences = textSentences(prepared); at = 0; }
+  if (prepared !== box.value) { prepared = box.value; sentences = textSentences(prepared); at = 0; forget(); }
   show.replaceChildren();
   let end = 0;
   sentences.forEach((s, i) => {
@@ -140,7 +209,7 @@ async function open(file, old) {
         items.push({ str: it.str, x: t[4], y: t[5], w: it.width, h: Math.hypot(t[2], t[3]) || 1, page: n - 1 });
       }
     }
-    pdf?.destroy(); pdf = next; pages = sizes; sentences = toSentences(items, sizes);
+    pdf?.destroy(); pdf = next; pages = sizes; sentences = toSentences(items, sizes); forget();
   } catch (e) {
     next?.destroy();
     if (mine !== opening) return;
@@ -218,7 +287,9 @@ function keepInView(frame, e) { // scrolls only the reader, never the whole page
 // ---------- buttons ----------
 go.onclick = () => playing ? stop() : play();
 $('tryBack').onclick = () => move(-1); $('tryNext').onclick = () => move(1);
-$('tryRate').onchange = () => { if (playing) speak(); };
+$('tryRate').onchange = () => { player.playbackRate = Number($('tryRate').value); if (playing && !natural()) speak(); };
+$('tryVoice').onchange = () => { localStorage.setItem('hello-reader.voice', $('tryVoice').value); if (playing) speak(); };
+if (localStorage.getItem('hello-reader.voice')) $('tryVoice').value = localStorage.getItem('hello-reader.voice') || 'af_heart';
 $('tryOpen').onclick = () => $('tryFile').click();
 $('tryFile').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
 $('tryType').onclick = () => {
@@ -232,6 +303,5 @@ area.ondragleave = () => area.classList.remove('drop');
 area.ondrop = e => { e.preventDefault(); area.classList.remove('drop'); open(e.dataTransfer.files[0]); };
 addEventListener('pagehide', () => { say?.cancel(); keep().catch(() => {}); });
 list().catch(() => {});
-if (say) say.getVoices(); // starts loading the voices
-else { go.disabled = true; note('This browser cannot speak. Try Chrome, Edge or Safari.'); }
+say?.getVoices(); // starts loading the browser's voices too, in case the natural one cannot run
 button();
