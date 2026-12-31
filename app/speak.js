@@ -2,10 +2,17 @@
 // made inside this browser by kokoro-js. The text never leaves this computer.
 // Other languages answer 503, which the app shows as "updating soon".
 // The voice files are served by this website (voice/), so nothing is fetched from Hugging Face.
-let model;
-const load = () => model ??= import('../kokoro/kokoro.web.js')
-  .then(({ KokoroTTS }) => KokoroTTS.from_pretrained('voice', { dtype: 'q8', device: 'wasm' }))
-  .catch(e => { model = undefined; throw e; });
+// The voice itself runs in voice-worker.js, so the page stays responsive.
+let worker, asked = 0;
+const waiting = new Map();
+function make(text) {
+  worker ??= Object.assign(new Worker(new URL('./voice-worker.js', import.meta.url), { type: 'module' }), {
+    onmessage: ({ data }) => { const w = waiting.get(data.id); waiting.delete(data.id); data.error ? w.no(new Error(data.error)) : w.yes(data); },
+    onerror: e => { for (const w of waiting.values()) w.no(new Error(e.message || 'voice worker failed')); waiting.clear(); worker = undefined; },
+  });
+  const id = ++asked;
+  return new Promise((yes, no) => { waiting.set(id, { yes, no }); worker.postMessage({ id, text }); });
+}
 let queue = Promise.resolve(); // one sentence at a time, so the one being read comes first
 let latest = 0; // the app's newest "turn": jumping to another sentence starts a new one
 const stale = Symbol('stale');
@@ -19,7 +26,7 @@ export async function speak(_, { body, turn = latest }) {
   latest = Math.max(latest, turn);
   const job = queue.then(async () => {
     if (turn < latest) throw stale;
-    return (await load()).generate(words.join(' '), { voice: 'af_heart' }); // the only voice on the website
+    return make(words.join(' '));
   });
   queue = job.catch(() => {});
   let out;
@@ -28,7 +35,7 @@ export async function speak(_, { body, turn = latest }) {
     console.error('Hello Reader voice:', e); globalThis.voiceError = String(e?.stack || e);
     return new Response('', { status: 500 });
   }
-  const a = out.audio, rate = out.sampling_rate, loud = 0.02;
+  const a = out.audio, rate = out.rate, loud = 0.02;
   let first = 0, last = a.length - 1;
   while (first < last && Math.abs(a[first]) < loud) first++;
   while (last > first && Math.abs(a[last]) < loud) last--;
