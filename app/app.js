@@ -79,6 +79,7 @@ async function open(file, goTo) {
   opening = true; select(saved < sentences.length ? saved : 0, saved > 0); opening = false;
   const first = step(at, 1);
   if (first < sentences.length) clip(first).catch(() => {}); // ready by the time Read aloud is pressed
+  if (!old && goTo === undefined && $('autoStart').checked) play(); // a new paper starts reading from the top
   return true;
 }
 
@@ -187,6 +188,13 @@ edit.onclick = () => {
   if (parseTimer || edit.selectionStart !== edit.selectionEnd) return;
   const i = sentences.findIndex(s => edit.selectionStart >= s.a && edit.selectionStart <= s.z);
   if (i >= 0 && i !== at) go(i);
+};
+// A double click reads from that sentence.
+edit.ondblclick = () => {
+  if (parseTimer) edited();
+  const i = sentences.findIndex(s => edit.selectionStart >= s.a && edit.selectionStart <= s.z);
+  if (i < 0) return;
+  go(i); if (!playing) play();
 };
 edit.onchange = finishTitle; // when they leave the box, so the text never moves while they type
 edit.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); finishTitle(); $('play').click(); } };
@@ -712,7 +720,7 @@ $('zoomIn').onclick = () => setZoom(zoom * 1.2);
 $('zoomOut').onclick = () => setZoom(zoom / 1.2);
 $('zoomFit').onclick = () => setZoom(1);
 
-// Click a sentence to read from there.
+// Click a sentence to mark it and read from there.
 $('pages').onclick = e => {
   const el = e.target.closest('.page');
   if (!el) return;
@@ -721,7 +729,7 @@ $('pages').onclick = e => {
   const i = sentences.findIndex(q => q.rects.some(r => r.page === n && x >= r.x0 - 2 && x <= r.x1 + 2 && y >= r.y0 - 2 && y <= r.y1 + 2));
   if (i < 0) return;
   if (sentences[i].ref) $('skipRefs').checked = false;
-  go(i);
+  go(i); if (!playing) play();
 };
 // Scrolling by hand stops the page from being pulled back.
 for (const box of [scroller, pane]) {

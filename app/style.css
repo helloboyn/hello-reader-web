@@ -201,3 +201,7 @@ body[data-view=write] #textPane { padding-top: 8px; } #sheet { border-radius: 20
 
 .legal { color: var(--muted); font-size: 13px; line-height: 1.6; padding-top: 56px; text-align: center; } .legal p { margin: 0; } .legal b { font-weight: 600; } .visitors { margin-top: 6px !important; font-weight: 600; font-variant-numeric: tabular-nums; }
 .built { font-size: 13px; color: var(--muted); margin: 8px 0; }
+
+/* The player sits at the top, under the title bar, and text to speech uses the whole width. */
+#work > footer { order: -1; border-top: 0; border-bottom: 1px solid var(--line); }
+#sheet { max-width: none; }

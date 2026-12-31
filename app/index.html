@@ -9,6 +9,7 @@
 <link rel="icon" href="../icon.svg">
 <link rel="stylesheet" href="../base.css">
 <link rel="stylesheet" href="style.css">
+<script src="coi-serviceworker.js"></script>
 </head>
 <body>
 <input type="file" id="file" accept="application/pdf,.pdf,.txt,.md,text/plain" hidden>
@@ -33,7 +34,6 @@
     <div class="chips"><button data-filter="all">All <span class="count"></span></button><button data-filter="progress">In progress <span class="count"></span></button><button data-filter="done">Finished <span class="count"></span></button><button data-filter="notes">Notes <span class="count"></span></button></div>
     <ul id="list"></ul>
     <p id="none"></p>
-    <div class="legal"><p>Designed and created by <b>Kshetrimayum Boynao Singh</b></p><p>© 2027 Kshetrimayum Boynao Singh. All rights reserved.</p><p class="visitors" hidden></p></div>
 </main>
 <div id="reader" hidden>
   <header>
@@ -109,7 +109,7 @@
   <h2>Options</h2>
   <label>Scroll with the voice <input type="checkbox" id="autoscroll" checked></label>
   <label>Highlight each word <input type="checkbox" id="showWord" checked></label>
-  <label>Start when I paste <input type="checkbox" id="autoStart" checked></label>
+  <label>Start reading when I paste or open something new <input type="checkbox" id="autoStart" checked></label>
   <label>Skip the reference list <input type="checkbox" id="skipRefs" checked></label>
   <label>Theme <select id="theme"><option value="">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 </div>

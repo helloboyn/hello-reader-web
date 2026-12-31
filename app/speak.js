@@ -1,9 +1,10 @@
 // Stands in for the server's /speak on the public website: the natural English voices (Kokoro),
 // made inside this browser by kokoro-js. The text never leaves this computer.
 // Other languages answer 503, which the app shows as "updating soon".
+// The voice files are served by this website (voice/), so nothing is fetched from Hugging Face.
 let model;
 const load = () => model ??= import('../kokoro/kokoro.web.js')
-  .then(({ KokoroTTS }) => KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'wasm' }))
+  .then(({ KokoroTTS }) => KokoroTTS.from_pretrained('voice', { dtype: 'q8', device: 'wasm' }))
   .catch(e => { model = undefined; throw e; });
 let queue = Promise.resolve(); // one sentence at a time, so the one being read comes first
 const PAUSE = 0.28; // seconds of silence after each sentence, as on the server

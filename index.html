@@ -12,14 +12,14 @@
 <body class="land">
 <div class="top"><div class="bar">
   <a class="brand" href="./"><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8.5" fill="#00677a"/><g fill="none" stroke-linecap="round" stroke-width="2.8"><path d="M7 9h18" stroke="#ffb629"/><path d="M9.5 10v7M14 10v14M18.5 10v9M23 10v4" stroke="#fff"/></g></svg>Hello Reader</a>
-  <nav id="mainNav" aria-label="Main"><a href="#try">Try it</a><a href="#text">Text to speech</a><a href="#papers">Papers</a><a href="#private">Privacy</a><a href="#questions">Questions</a><a href="#run">Updating soon</a></nav>
+  <nav id="mainNav" aria-label="Main"><a href="app/">Open the reader</a><a href="#text">Text to speech</a><a href="#papers">Papers</a><a href="#private">Privacy</a><a href="#questions">Questions</a><a href="#run">Updating soon</a></nav>
   <a class="btn small" href="app/">Start</a><button id="menu" aria-expanded="false" aria-controls="mainNav">Menu</button>
 </div></div>
 <main>
   <section class="hello">
     <h1>Reading, out loud.</h1>
     <p>Hello Reader turns papers and text into natural speech in Manipuri, Hindi, English and four more languages. Every word lights up as you hear it.</p>
-    <div class="go"><a class="btn" href="app/">Open the reader</a><a href="#try">Quick try</a><a href="#text">See how it works</a></div>
+    <div class="go"><a class="btn" href="app/">Open the reader</a><a href="#text">See how it works</a></div>
     <small>Free. Your papers stay private.</small>
   </section>
   <section class="stagebox" aria-label="Hear a sample">
@@ -35,28 +35,6 @@
     </div>
     <div class="deck"><button class="play" id="hear" aria-label="Hear this sentence"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5l11 7-11 7z"/><path class="bars" d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg></button><div class="langs" role="group" aria-label="Language"><button data-voice="en" lang="en" aria-pressed="true">English</button><button data-voice="mni" lang="mni" aria-pressed="false">ꯃꯤꯇꯩꯂꯣꯟ</button><button data-voice="hi" lang="hi" aria-pressed="false">हिन्दी</button><button data-voice="es" lang="es" aria-pressed="false">Español</button><button data-voice="fr" lang="fr" aria-pressed="false">Français</button><button data-voice="it" lang="it" aria-pressed="false">Italiano</button><button data-voice="pt" lang="pt" aria-pressed="false">Português</button></div></div>
   </section>
-
-    <section class="part" id="try"><div class="wrap narrow">
-    <h2>Read a paper now, in English.</h2>
-    <p class="sub">Open a PDF or paste some text and press Read aloud. No sign-in needed. The natural voice runs inside your browser, so your paper never leaves this computer. The first time, it downloads the voice (about 90 MB).</p>
-  </div>
-  <div class="wrap reader" id="reader">
-    <div class="soon" role="group" aria-label="Language"><b>English</b><span lang="mni">ꯃꯤꯇꯩꯂꯣꯟ</span><span lang="hi">हिन्दी</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="pt">Português</span><small>All Indian languages, and more: updating soon</small></div>
-    <div class="readbar">
-      <button class="btn small" id="tryGo">Read aloud</button>
-      <button id="tryBack" aria-label="Previous sentence" title="Previous sentence">&#8592;</button><button id="tryNext" aria-label="Next sentence" title="Next sentence">&#8594;</button>
-      <label>Voice <select id="tryVoice"><option value="af_heart" selected>Heart, natural</option><option value="af_bella">Bella, natural</option><option value="am_michael">Michael, natural</option><option value="bf_emma">Emma, natural, UK</option><option value="bm_george">George, natural, UK</option><option value="browser">This browser’s voice</option></select></label>
-      <label>Speed <select id="tryRate"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select></label>
-      <span id="tryWhere" role="status"></span>
-      <button id="tryOpen">Open a PDF</button><button id="tryType" hidden>Paste text</button>
-      <input type="file" id="tryFile" accept="application/pdf,.pdf" hidden>
-    </div>
-    <textarea id="tryText" rows="7" aria-label="Text to read aloud">Hello Reader turns papers and text into speech. Every word lights up as you hear it, so you never lose your place. Paste your own paragraph here and press Read aloud.</textarea>
-    <div id="tryShow" class="tryshow" hidden></div>
-    <div id="tryPages" class="trypages" tabindex="0" aria-label="Your paper" hidden></div>
-    <small id="tryNote" role="status"></small>
-    <div id="tryKept" class="kept" hidden><h3>Your papers in this browser</h3><ul id="tryList"></ul></div>
-  </div></section>
 
   <section class="part" id="text"><div class="wrap">
     <h2>Paste it. Hear it. Change it.</h2>
@@ -103,6 +81,5 @@
 </main>
 <footer><a class="brand" href="./"><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8.5" fill="#00677a"/><g fill="none" stroke-linecap="round" stroke-width="2.8"><path d="M7 9h18" stroke="#ffb629"/><path d="M9.5 10v7M14 10v14M18.5 10v9M23 10v4" stroke="#fff"/></g></svg>Hello Reader</a><p>Reading aloud, from India to everywhere.</p><p class="links"><a href="privacy.html">Privacy</a></p><div class="legal"><p>Designed and created by <b>Kshetrimayum Boynao Singh</b></p><p>© 2027 Kshetrimayum Boynao Singh. All rights reserved.</p></div></footer>
 <script type="module" src="site.js"></script>
-<script type="module" src="try.js"></script>
 </body>
 </html>
