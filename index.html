@@ -12,14 +12,14 @@
 <body class="land">
 <div class="top"><div class="bar">
   <a class="brand" href="./"><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8.5" fill="#00677a"/><g fill="none" stroke-linecap="round" stroke-width="2.8"><path d="M7 9h18" stroke="#ffb629"/><path d="M9.5 10v7M14 10v14M18.5 10v9M23 10v4" stroke="#fff"/></g></svg>Hello Reader</a>
-  <nav id="mainNav" aria-label="Main"><a href="#try">Try it</a><a href="#text">Text to speech</a><a href="#papers">Papers</a><a href="#private">Privacy</a><a href="#questions">Questions</a><a href="#run">Coming soon</a></nav>
+  <nav id="mainNav" aria-label="Main"><a href="#try">Try it</a><a href="#text">Text to speech</a><a href="#papers">Papers</a><a href="#private">Privacy</a><a href="#questions">Questions</a><a href="#run">Updating soon</a></nav>
   <a class="btn small" href="#try">Try it</a><button id="menu" aria-expanded="false" aria-controls="mainNav">Menu</button>
 </div></div>
 <main>
   <section class="hello">
     <h1>Reading, out loud.</h1>
     <p>Hello Reader turns papers and text into natural speech in Manipuri, Hindi, English and four more languages. Every word lights up as you hear it.</p>
-    <div class="go"><a class="btn" href="#try">Try it in English</a><a href="#text">See how it works</a></div>
+    <div class="go"><a class="btn" href="#try">Read a paper in English</a><a href="#text">See how it works</a></div>
     <small>Free. Your papers stay private.</small>
   </section>
   <section class="stagebox" aria-label="Hear a sample">
@@ -37,14 +37,24 @@
   </section>
 
     <section class="part" id="try"><div class="wrap narrow">
-    <h2>Try it now, in English.</h2>
-    <p class="sub">Paste any English text and press play. This uses your browser's own voice, so nothing is sent anywhere. The full reader adds natural voices, PDFs and six more languages.</p>
-    <div class="trybox">
-      <textarea id="tryText" rows="7" aria-label="Text to read aloud">Hello Reader turns papers and text into speech. Every word lights up as you hear it, so you never lose your place. Paste your own paragraph here and press Read aloud.</textarea>
-      <div id="tryShow" class="tryshow" hidden aria-live="off"></div>
-      <button class="btn" id="tryGo">Read aloud</button>
-      <small id="tryNote"></small>
+    <h2>Read a paper now, in English.</h2>
+    <p class="sub">Open a PDF or paste some text and press Read aloud. No sign-in needed. Your paper is saved only in this browser, so you can carry on later.</p>
+  </div>
+  <div class="wrap reader" id="reader">
+    <div class="soon" role="group" aria-label="Language"><b>English</b><span lang="mni">ꯃꯤꯇꯩꯂꯣꯟ</span><span lang="hi">हिन्दी</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="pt">Português</span><small>Other languages: updating soon</small></div>
+    <div class="readbar">
+      <button class="btn small" id="tryGo">Read aloud</button>
+      <button id="tryBack" aria-label="Previous sentence" title="Previous sentence">&#8592;</button><button id="tryNext" aria-label="Next sentence" title="Next sentence">&#8594;</button>
+      <label>Speed <select id="tryRate"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select></label>
+      <span id="tryWhere" role="status"></span>
+      <button id="tryOpen">Open a PDF</button><button id="tryType" hidden>Paste text</button>
+      <input type="file" id="tryFile" accept="application/pdf,.pdf" hidden>
     </div>
+    <textarea id="tryText" rows="7" aria-label="Text to read aloud">Hello Reader turns papers and text into speech. Every word lights up as you hear it, so you never lose your place. Paste your own paragraph here and press Read aloud.</textarea>
+    <div id="tryShow" class="tryshow" hidden></div>
+    <div id="tryPages" class="trypages" tabindex="0" aria-label="Your paper" hidden></div>
+    <small id="tryNote" role="status"></small>
+    <div id="tryKept" class="kept" hidden><h3>Your papers in this browser</h3><ul id="tryList"></ul></div>
   </div></section>
 
   <section class="part" id="text"><div class="wrap">
@@ -75,20 +85,20 @@
     <h2>Questions</h2>
     <div>
       <details open><summary>What can it read?</summary><p>Anything you paste or type, plain text files, and PDFs that contain real text. Scanned pages are pictures of text, so they need OCR first.</p></details>
-      <details><summary>Which languages?</summary><p>Manipuri, Hindi, English, Spanish, French, Italian and Portuguese. Manipuri can be written in Meitei Mayek, Bengali or Roman letters. Manipuri and Hindi are given their own voices automatically, even inside an English text.</p></details>
-      <details><summary>Do I need an account?</summary><p>No. Without one, your library stays with this browser and is deleted 30 days after your last visit. A free account keeps it, and lets you open it on any device. What you added as a guest moves into your account.</p></details>
-      <details><summary>Is there a length limit?</summary><p>There is no limit on the length of a text. An account has room for 1 GB, and a guest has 200 MB.</p></details>
+      <details><summary>Which languages?</summary><p>On this page, English for now. Manipuri, Hindi, Spanish, French, Italian and Portuguese are updating soon; the samples above let you hear them.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. Everyone reads as a guest. Your last 10 papers, and your place in each, are kept in this browser until you remove them or clear its data.</p></details>
+      <details><summary>Is there a length limit?</summary><p>No, though a very long paper takes a little longer to open.</p></details>
       <details><summary>How does it handle equations and tables?</summary><p>It reads them as best it can, and that can sound awkward. The page is always in view, so you can look at the equation and skip ahead one sentence.</p></details>
     </div>
   </div></section>
 
   
   <section class="part" id="run"><div class="wrap narrow">
-    <h2>Coming to your browser soon.</h2>
-    <p class="sub">Hello Reader makes every voice on its own server, so your papers never leave it. The public reader is being set up. Until then, try English above with your browser's voice, or press play on the samples.</p>
+    <h2>More languages: updating soon.</h2>
+    <p class="sub">English papers can be read above now, with your browser's own voice. Manipuri, Hindi, Spanish, French, Italian and Portuguese, and our natural voices, are updating soon. Until then, press play on the samples to hear them.</p>
   </div></section>
 
-  <section class="part last"><h2>What have you been meaning to read?</h2><a class="btn" href="#run">Coming soon</a></section>
+  <section class="part last"><h2>What have you been meaning to read?</h2><a class="btn" href="#run">Updating soon</a></section>
 </main>
 <footer><a class="brand" href="./"><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><rect width="32" height="32" rx="8.5" fill="#00677a"/><g fill="none" stroke-linecap="round" stroke-width="2.8"><path d="M7 9h18" stroke="#ffb629"/><path d="M9.5 10v7M14 10v14M18.5 10v9M23 10v4" stroke="#fff"/></g></svg>Hello Reader</a><p>Reading aloud, from India to everywhere.</p><p class="links"><a href="privacy.html">Privacy</a></p><div class="legal"><p>Designed and created by <b>Kshetrimayum Boynao Singh</b></p><p>© 2026 Kshetrimayum Boynao Singh. All rights reserved.</p></div></footer>
 <script type="module" src="site.js"></script>
