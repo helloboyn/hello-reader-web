@@ -55,7 +55,14 @@ export async function flush() {
   await Promise.all(all.map(([id, change]) => update(id, change).catch(() => {})));
 }
 addEventListener('pagehide', () => { flush(); });
-export async function get(id) { await flush(); return (await read(id)) ?? null; }
+export async function get(id) {
+  await flush();
+  const p = await read(id);
+  if (!p) { store.drop('at.' + id); store.drop('done.' + id); } // new here, so it starts at the beginning
+  return p ?? null;
+}
+// Asks the browser not to clear the library when space runs low.
+navigator.storage?.persist?.().catch(() => {});
 export async function list() {
   await flush();
   return (await db('papers', 'readonly', s => s.getAll())).sort((a, b) => (b.opened ?? 0) - (a.opened ?? 0));

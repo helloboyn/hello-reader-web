@@ -7,15 +7,27 @@ const load = () => model ??= import('../kokoro/kokoro.web.js')
   .then(({ KokoroTTS }) => KokoroTTS.from_pretrained('voice', { dtype: 'q8', device: 'wasm' }))
   .catch(e => { model = undefined; throw e; });
 let queue = Promise.resolve(); // one sentence at a time, so the one being read comes first
+let latest = 0; // the app's newest "turn": jumping to another sentence starts a new one
+const stale = Symbol('stale');
 const PAUSE = 0.28; // seconds of silence after each sentence, as on the server
 
-export async function speak(_, { body }) {
+// turn: the app's turn when it asked. Sentences asked for in an older turn, and not yet begun,
+// are dropped, so that after a jump the new sentence does not wait behind ones nobody needs.
+export async function speak(_, { body, turn = latest }) {
   const { words, voice } = JSON.parse(body);
   if (!/^[ab][fm]_/.test(voice)) return new Response('', { status: 503 });
-  const job = queue.then(async () => (await load()).generate(words.join(' '), { voice: 'af_heart' })); // the only voice on the website
+  latest = Math.max(latest, turn);
+  const job = queue.then(async () => {
+    if (turn < latest) throw stale;
+    return (await load()).generate(words.join(' '), { voice: 'af_heart' }); // the only voice on the website
+  });
   queue = job.catch(() => {});
   let out;
-  try { out = await job; } catch (e) { console.error('Hello Reader voice:', e); globalThis.voiceError = String(e?.stack || e); return new Response('', { status: 500 }); }
+  try { out = await job; } catch (e) {
+    if (e === stale) return new Response('', { status: 409 });
+    console.error('Hello Reader voice:', e); globalThis.voiceError = String(e?.stack || e);
+    return new Response('', { status: 500 });
+  }
   const a = out.audio, rate = out.sampling_rate, loud = 0.02;
   let first = 0, last = a.length - 1;
   while (first < last && Math.abs(a[first]) < loud) first++;

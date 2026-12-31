@@ -528,7 +528,7 @@ function leaning() {
 const clips = new Map(); // sentence index -> Promise of {url, starts}
 function clip(i) {
   if (!clips.has(i)) {
-    const p = speakHere('speak', {
+    const p = speakHere('speak', { turn,
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ words: sentences[i].words.map(w => w.say), voice: voiceFor(sentences[i].say) }),
     }).then(async r => {
